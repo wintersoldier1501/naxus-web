@@ -320,8 +320,8 @@ export const ENGINEERING_GUARANTEES = [
 
 export const FAQ_ITEMS = [
   {
-    q: '¿El código fuente y la propiedad intelectual quedan a nombre de mi empresa?',
-    a: 'Sí. Una vez liquidadas las entregas pactadas, todo el código fuente, bases de datos y activos digitales son 100% propiedad de tu empresa, sin licencias ocultas ni ataduras.',
+    q: '¿El código fuente y la propiedad intelectual pertenecen a mi empresa?',
+    a: 'Sí. Al concluir y liquidar las entregas pactadas, todo el código fuente, las bases de datos y los activos digitales pasan a ser 100% propiedad de tu empresa, sin licencias ocultas ni ataduras.',
   },
   {
     q: '¿Cómo cotizan un proyecto y cuál es el proceso para arrancar?',
