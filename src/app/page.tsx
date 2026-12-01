@@ -837,13 +837,17 @@ export default function Home() {
               </div>
 
               <div className="relative z-10 order-1 md:order-2 w-full aspect-video bg-[#1a1d27] overflow-hidden rounded-sm border border-white/10">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent z-10 pointer-events-none" />
-                <Image
-                  src="/project-zeus.png"
-                  alt="PRO-ZEUS Dashboard"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-left-top group-hover:scale-105 transition-transform duration-700"
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent z-10 pointer-events-none" />
+                <video
+                  src="/project-zeus.mp4"
+                  poster="/project-zeus.png"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label="PRO-ZEUS Dashboard Demo"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute bottom-4 right-4 z-20 flex flex-wrap gap-2">
                   <span className="px-3 py-1 bg-[#12141c]/85 backdrop-blur-md text-emerald-400 text-xs font-mono uppercase tracking-wider border border-emerald-500/35 rounded-full">
@@ -1365,16 +1369,29 @@ export default function Home() {
                 <X className="w-5 h-5" />
               </button>
 
-              {/* Modal Header Image */}
-              <div className="w-full h-64 sm:h-80 relative bg-[#1a1d27] shrink-0">
-                <div className="absolute inset-0 bg-gradient-to-t from-[#12141c] via-[#12141c]/60 to-black/25 z-10" />
-                <Image
-                  src={activeProjectData.image}
-                  alt={activeProjectData.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 896px"
-                  className="object-cover object-top opacity-85"
-                />
+              {/* Modal Header Media */}
+              <div className="w-full h-64 sm:h-80 relative bg-[#1a1d27] shrink-0 overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#12141c] via-[#12141c]/50 to-black/20 z-10 pointer-events-none" />
+                {activeProjectData.video ? (
+                  <video
+                    src={activeProjectData.video}
+                    poster={activeProjectData.image}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    aria-label={`${activeProjectData.title} Demo`}
+                    className="w-full h-full object-cover object-center opacity-90"
+                  />
+                ) : (
+                  <Image
+                    src={activeProjectData.image}
+                    alt={activeProjectData.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 896px"
+                    className="object-cover object-top opacity-85"
+                  />
+                )}
                 <div className="absolute bottom-6 left-6 sm:left-10 z-20">
                   <span
                     className={`inline-block px-3 py-1 bg-[#12141c]/80 backdrop-blur-md text-xs font-mono uppercase tracking-wider border rounded-full mb-3 ${activeColorStyle.badge}`}

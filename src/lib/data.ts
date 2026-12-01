@@ -47,6 +47,7 @@ export interface ProjectItem {
   color: ProjectColorKey;
   defaultService: string;
   image: string;
+  video?: string;
   overview: string;
   highlights: string[];
   architecture: { name: string; desc: string }[];
@@ -95,6 +96,7 @@ export const projectsData: Record<string, ProjectItem> = {
     color: 'purple',
     defaultService: 'IA & Arquitectura Cloud',
     image: '/project-zeus.png',
+    video: '/project-zeus.mp4',
     overview:
       'PRO-ZEUS es una plataforma SaaS innovadora diseñada para revolucionar el mundo de DevOps y la arquitectura en la nube. A través de un motor de Inteligencia Artificial integrado, la plataforma permite a los usuarios diseñar, visualizar y desplegar infraestructuras de grado empresarial utilizando simples comandos en lenguaje natural.',
     highlights: [
