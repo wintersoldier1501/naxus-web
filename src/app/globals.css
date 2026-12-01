@@ -84,6 +84,34 @@ body {
   100% { background-position: 32px 32px; }
 }
 
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 18s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .marquee-track {
+    animation-duration: 24s;
+  }
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
 .animated-dots {
   background-image: radial-gradient(rgba(212, 216, 197, 0.15) 1.5px, transparent 1.5px);
   background-size: 32px 32px;

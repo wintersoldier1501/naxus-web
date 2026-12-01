@@ -360,31 +360,32 @@ export default function Home() {
 
         {/* MARQUEE */}
         <div className="border-y border-[#d4d8c5]/10 bg-black/40 backdrop-blur-md relative z-10 overflow-hidden py-4">
-          <motion.div
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ repeat: Infinity, ease: 'linear', duration: 20 }}
-            className="flex gap-16 items-center whitespace-nowrap opacity-60"
-          >
-            {[...Array(2)].map((_, i) => (
-              <div key={i} className="flex gap-16 items-center">
+          <div className="marquee-track items-center whitespace-nowrap opacity-70">
+            {[0, 1].map((copyIdx) => (
+              <div
+                key={copyIdx}
+                aria-hidden={copyIdx === 1}
+                className="flex shrink-0 items-center gap-10 md:gap-16 pr-10 md:pr-16"
+              >
                 {[
                   'DESARROLLO WEB',
                   'SISTEMAS A MEDIDA',
                   'IA & CLOUD',
+                  'APPS MÓVILES',
                   'DISEÑO UI/UX',
                   'E-COMMERCE',
                   'SOFTWARE EMPRESARIAL',
                 ].map((service) => (
                   <span
-                    key={service}
-                    className="text-sm font-mono font-bold tracking-widest uppercase flex items-center gap-2"
+                    key={`${copyIdx}-${service}`}
+                    className="text-xs md:text-sm font-mono font-bold tracking-widest uppercase flex items-center gap-2 shrink-0"
                   >
-                    <Layers className="w-4 h-4" /> {service}
+                    <Layers className="w-4 h-4 text-emerald-400/70" /> {service}
                   </span>
                 ))}
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
 
